@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedPal - Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">MedPal</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="profile.html" class="active">Profile</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="consult.html">Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    <h1>Profile</h1>
+    <p>Manage your personal and medical details here.</p>
+
+    <!-- Profile Form -->
+    <section class="card">
+      <form id="profile-form">
+        <label>Name:<br>
+          <input type="text" id="name" placeholder="Enter your name">
+        </label><br><br>
+
+        <label>Age:<br>
+          <input type="number" id="age" placeholder="Enter your age">
+        </label><br><br>
+
+        <label>Gender:<br>
+          <select id="gender">
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </label><br><br>
+
+        <label>Allergies:<br>
+          <textarea id="allergies" placeholder="List your allergies"></textarea>
+        </label><br><br>
+
+        <label>Medical Conditions:<br>
+          <textarea id="conditions" placeholder="List your medical conditions"></textarea>
+        </label><br><br>
+
+        <button type="submit">Save Profile</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const profileForm = document.getElementById("profile-form");
+
+    // Save data
+    profileForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const gender = document.getElementById("gender").value;
+      const allergies = document.getElementById("allergies").value;
+      const conditions = document.getElementById("conditions").value;
+
+      // Store in localStorage
+      localStorage.setItem("name", name);
+      localStorage.setItem("age", age);
+      localStorage.setItem("gender", gender);
+      localStorage.setItem("allergies", allergies);
+      localStorage.setItem("conditions", conditions);
+
+      alert("Profile saved!");
+    });
+
+    // Load saved data on page load
+    window.onload = function() {
+      document.getElementById("name").value = localStorage.getItem("name") || "";
+      document.getElementById("age").value = localStorage.getItem("age") || "";
+      document.getElementById("gender").value = localStorage.getItem("gender") || "";
+      document.getElementById("allergies").value = localStorage.getItem("allergies") || "";
+      document.getElementById("conditions").value = localStorage.getItem("conditions") || "";
+    };
+  </script>
+</body>
+</html>
+</body>
+</html>

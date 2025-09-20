@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedPal - Consultation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">MedPal</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="consult.html" class="active">Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    <h1>Dashboard</h1>
+    <p>Quick overview of your health and upcoming tasks.</p>
+
+    <!-- Vitals Input -->
+    <section class="card">
+      <h2>Enter Vitals</h2>
+      <form id="vitals-form">
+        <label>Blood Pressure: <input type="text" id="bp" placeholder="120/80 mmHg"></label><br><br>
+        <label>Heart Rate: <input type="number" id="hr" placeholder="bpm"></label><br><br>
+        <label>Glucose: <input type="number" id="glucose" placeholder="mg/dL"></label><br><br>
+        <label>Weight: <input type="number" id="weight" placeholder="kg"></label><br><br>
+        <button type="submit">Save Vitals</button>
+      </form>
+    </section>
+
+    <!-- Quick Overview Cards -->
+    <section class="overview">
+      <div class="card">
+        <h3>Blood Pressure</h3>
+        <p id="bp-display">--</p>
+      </div>
+      <div class="card">
+        <h3>Heart Rate</h3>
+        <p id="hr-display">--</p>
+      </div>
+      <div class="card">
+        <h3>Glucose</h3>
+        <p id="glucose-display">--</p>
+      </div>
+      <div class="card">
+        <h3>Weight</h3>
+        <p id="weight-display">--</p>
+      </div>
+    </section>
+
+    <!-- Medications Reminder -->
+    <section class="card">
+      <h2>Upcoming Medications</h2>
+      <ul>
+        <li>Aspirin - 9:00 AM</li>
+        <li>Metformin - 2:00 PM</li>
+        <li>Vitamin D - 6:00 PM</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const form = document.getElementById("vitals-form");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Get inputs
+      const bp = document.getElementById("bp").value;
+      const hr = document.getElementById("hr").value;
+      const glucose = document.getElementById("glucose").value;
+      const weight = document.getElementById("weight").value;
+
+      // Display on dashboard
+      document.getElementById("bp-display").textContent = bp || "--";
+      document.getElementById("hr-display").textContent = hr || "--";
+      document.getElementById("glucose-display").textContent = glucose || "--";
+      document.getElementById("weight-display").textContent = weight || "--";
+
+      // Save to localStorage (so data stays if page reloads)
+      localStorage.setItem("bp", bp);
+      localStorage.setItem("hr", hr);
+      localStorage.setItem("glucose", glucose);
+      localStorage.setItem("weight", weight);
+
+      alert("Vitals saved!");
+    });
+
+    // Load saved data
+    window.onload = function() {
+      document.getElementById("bp-display").textContent = localStorage.getItem("bp") || "--";
+      document.getElementById("hr-display").textContent = localStorage.getItem("hr") || "--";
+      document.getElementById("glucose-display").textContent = localStorage.getItem("glucose") || "--";
+      document.getElementById("weight-display").textContent = localStorage.getItem("weight") || "--";
+    };
+  </script>
+</body>
+</html>
+
+</body>
+</html>

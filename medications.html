@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedPal - Medications</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">MedPal</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="medications.html" class="active">Medications</a></li>
+      <li><a href="consult.html">Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    <h1>Medications</h1>
+    <p>Track your medicines and schedules.</p>
+
+    <!-- Medication Form -->
+    <section class="card">
+      <h2>Add Medication</h2>
+      <form id="med-form">
+        <label>Medicine Name:<br>
+          <input type="text" id="med-name" placeholder="e.g. Aspirin">
+        </label><br><br>
+
+        <label>Dose:<br>
+          <input type="text" id="med-dose" placeholder="e.g. 100mg">
+        </label><br><br>
+
+        <label>Time:<br>
+          <input type="time" id="med-time">
+        </label><br><br>
+
+        <button type="submit">Add Medication</button>
+      </form>
+    </section>
+
+    <!-- Medication List -->
+    <section class="card">
+      <h2>Your Medications</h2>
+      <ul id="med-list"></ul>
+    </section>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const medForm = document.getElementById("med-form");
+    const medList = document.getElementById("med-list");
+
+    // Load saved meds on page load
+    window.onload = function() {
+      const meds = JSON.parse(localStorage.getItem("medications")) || [];
+      meds.forEach(addMedToList);
+    };
+
+    // Save medication
+    medForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("med-name").value;
+      const dose = document.getElementById("med-dose").value;
+      const time = document.getElementById("med-time").value;
+
+      if (!name || !dose || !time) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const med = { name, dose, time };
+
+      // Save to localStorage
+      const meds = JSON.parse(localStorage.getItem("medications")) || [];
+      meds.push(med);
+      localStorage.setItem("medications", JSON.stringify(meds));
+
+      addMedToList(med);
+
+      // Clear form
+      medForm.reset();
+    });
+
+    // Add med to list
+    function addMedToList(med) {
+      const li = document.createElement("li");
+      li.textContent = `${med.name} - ${med.dose} at ${med.time}`;
+
+      // Remove button
+      const btn = document.createElement("button");
+      btn.textContent = "Remove";
+      btn.style.marginLeft = "10px";
+      btn.onclick = function() {
+        li.remove();
+        removeMed(med);
+      };
+
+      li.appendChild(btn);
+      medList.appendChild(li);
+    }
+
+    // Remove med from localStorage
+    function removeMed(med) {
+      let meds = JSON.parse(localStorage.getItem("medications")) || [];
+      meds = meds.filter(m => !(m.name === med.name && m.dose === med.dose && m.time === med.time));
+      localStorage.setItem("medications", JSON.stringify(meds));
+    }
+  </script>
+</body>
+</html>
+</body>
+</html>

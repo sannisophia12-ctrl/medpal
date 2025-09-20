@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedPal - Consultation</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Chat styles */
+    .chat-box {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+    .message {
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+    .user-msg {
+      background: #1e88e5;
+      color: white;
+      margin-left: auto;
+    }
+    .ai-msg {
+      background: #f1f1f1;
+      color: #333;
+      margin-right: auto;
+    }
+    .chat-input {
+      display: flex;
+      gap: 10px;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .chat-input button {
+      background: #1e88e5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">MedPal</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="medications.html">Medications</a></li>
+      <li><a href="consult.html" class="active">Consultation</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <main>
+    <h1>Doctor AI Consultation</h1>
+    <p>Ask health-related questions and get AI responses.</p>
+
+    <div class="chat-box">
+      <div class="messages" id="messages"></div>
+      <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your question...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    const messagesDiv = document.getElementById("messages");
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender === "user" ? "user-msg" : "ai-msg");
+      msg.textContent = text;
+      messagesDiv.appendChild(msg);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight; // auto-scroll
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      addMessage(userText, "user");
+      input.value = "";
+
+      // Fake AI reply for now
+      setTimeout(() => {
+        const replies = [
+          "Please monitor your symptoms and consult a real doctor if needed.",
+          "Make sure to drink plenty of water and rest.",
+          "That could be a side effect of your medication.",
+          "Try to keep a record of your vitals for accurate assessment."
+        ];
+        const aiText = replies[Math.floor(Math.random() * replies.length)];
+        addMessage(aiText, "ai");
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
